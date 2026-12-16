@@ -1,16 +1,128 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600&display=swap');
+:root {
+    --paper: #f8f6f1;
+    --ink: #252a23;
+    --muted: #585e53;
+    --accent: #345b44;
+    --rule: #d7d9cf;
+}
 
-* {
-    margin: 0;
-    padding: 0;
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
 body {
-    font-family: "Space Grotesk", sans-serif;
-    color: #e5e5e5;
-    background-color: #111111;
-    background-image: radial-gradient(#2a2a2a 1px, transparent 1px);
-    background-size: 30px 30px;
-    background-attachment: fixed;
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.home {
+    width: min(48rem, calc(100% - 3rem));
+    margin-inline: auto;
+    padding-block: clamp(4rem, 17vh, 10rem) 4rem;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    font: 400 1.75rem/1 Georgia, serif;
+    letter-spacing: -0.035em;
+}
+
+.home-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.75rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+}
+
+.link-group {
+    padding-block: 1.25rem;
+    color: var(--ink);
+}
+
+.link-group--games {
+    --ink: #f7f5ea;
+    --muted: #c9d4c8;
+    --accent: #dce8c2;
+    --rule: #536859;
+
+    padding-inline: clamp(1rem, 3vw, 1.5rem);
+    border-radius: 0.375rem;
+    background: #25392f;
+}
+
+.link-group h2 {
+    margin: 0 0 0.5rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.link-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link-group li + li {
+    border-top: 1px solid var(--rule);
+}
+
+.link-group a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 1rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.link-label {
+    font-weight: 550;
+}
+
+.link-detail {
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.link-arrow {
+    grid-column: 3;
+    color: var(--accent);
+    text-align: right;
+}
+
+.link-group a:hover,
+.link-group a:focus-visible {
+    color: var(--accent);
+}
+
+.link-group a:hover .link-label,
+.link-group a:focus-visible .link-label {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+}
+
+.link-group a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 43rem) {
+    .home-links {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .link-group--contact {
+        padding-block: 0;
+    }
 }
